@@ -1,0 +1,137 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.models {
+  background-color: $ice;
+  padding-block: var(--section-padding) 74px;
+
+  &__grid {
+    @include columns(3);
+
+    align-items: start;
+  }
+
+  @include below('tablet') { padding-bottom: 52px; }
+
+  @include below('mobile') {
+    --heading-gap: 26px;
+
+    padding-bottom: 42px;
+
+    &__grid { @include columns(1, 20px); }
+  }
+}
+
+.model-card {
+  --stage-height: min(18.89vw, 272px);
+  --angle: 14deg;
+
+  &__summary {
+    position: relative;
+    border-radius: 18px;
+  }
+
+  &__stage {
+    display: grid;
+    place-items: center;
+    height: var(--stage-height);
+    overflow: hidden;
+    border-radius: 18px;
+    background: $white;
+  }
+
+  &__photo {
+    @include photo-shadow(6px);
+
+    width: auto;
+    height: calc(var(--stage-height) * 0.75);
+    transform: rotate(var(--angle));
+
+    @include motion { transition: transform 240ms ease-out; }
+  }
+
+  &__caption {
+    display: grid;
+    gap: 4px;
+    margin-top: 16px;
+    padding-right: 40px;
+  }
+
+  &__brand {
+    font-size: 15px;
+    color: $muted;
+  }
+
+  &__name {
+    font-size: clamp(18px, 1.53vw, 22px);
+    letter-spacing: -0.032em;
+    line-height: 1.2;
+  }
+
+  .disclosure__indicator {
+    right: 0;
+    bottom: 8px;
+  }
+
+  &[open] &__photo { transform: none; }
+
+  &[open] &__name,
+  &__summary:hover &__name { color: $blue; }
+
+  .properties {
+    margin-top: gap('medium');
+    border-radius: 16px;
+  }
+
+  @include below('tablet') {
+    --stage-height: max(178px, 20vw);
+    --angle: 10deg;
+
+    &__stage { border-radius: 14px; }
+    &__brand { font-size: 13px; }
+    &__name { font-size: 16px; }
+
+    &__caption {
+      gap: 2px;
+      padding-right: 0;
+    }
+
+    .disclosure__indicator {
+      bottom: auto;
+      top: calc(var(--stage-height) - 42px);
+      right: 10px;
+      background: $ice;
+    }
+
+    &[open] .disclosure__indicator { background: $blue; }
+  }
+
+  @include below('mobile') {
+    --stage-height: 102px;
+
+    &__summary {
+      @include row(clamp(12px, 5.13vw, 20px));
+    }
+
+    &__stage {
+      flex: 0 0 min(24.1vw, 94px);
+      border-radius: 12px;
+    }
+
+    &__caption {
+      margin: 0;
+      padding-right: 30px;
+    }
+
+    &__name { font-size: clamp(15px, 4.36vw, 17px); }
+
+    .disclosure__indicator {
+      right: 0;
+      top: 50%;
+      width: 26px;
+      height: 26px;
+      transform: translateY(-50%);
+      background: $white;
+    }
+  }
+}

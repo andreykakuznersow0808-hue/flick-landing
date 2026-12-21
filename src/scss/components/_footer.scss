@@ -1,0 +1,34 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.footer {
+  background: #071c40;
+  color: $white;
+
+  &__inner {
+    @include row(12px, space-between);
+
+    min-height: 130px;
+  }
+
+  .logo {
+    color: $white;
+
+    svg { color: $cyan; }
+  }
+
+  &__copyright {
+    color: #a9bfdd;
+    font-size: 14px;
+  }
+
+  :focus-visible { outline-color: $cyan; }
+
+  @include below('tablet') {
+    &__inner { min-height: 108px; }
+  }
+
+  @include below('mobile') {
+    &__inner { min-height: 102px; }
+  }
+}

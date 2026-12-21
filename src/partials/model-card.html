@@ -1,0 +1,20 @@
+<details class="model-card disclosure">
+  <summary class="model-card__summary">
+    <span class="model-card__stage">
+      <img class="model-card__photo" src="img/mice/@photo.png" loading="lazy" alt="">
+    </span>
+    <span class="model-card__caption">
+      <span class="model-card__brand">@brand</span>
+      <strong class="model-card__name">@model</strong>
+    </span>
+    <span class="disclosure__indicator" aria-hidden="true"></span>
+  </summary>
+  <dl class="properties properties--extra">
+    @include('property.html', {"label":"Цвет корпуса", "value":"@color"})
+    @include('property.html', {"label":"Вес мыши", "value":"@weight"})
+    @include('property.html', {"label":"Сенсор", "value":"@sensor"})
+    @include('property.html', {"label":"Чувствительность", "value":"@dpi"})
+    @include('property.html', {"label":"Частота опроса", "value":"@frequency"})
+    @include('property.html', {"label":"Подключение", "value":"@connection"})
+  </dl>
+</details>

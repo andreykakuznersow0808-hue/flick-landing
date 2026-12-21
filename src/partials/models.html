@@ -1,0 +1,22 @@
+<section class="models" id="models" aria-labelledby="models-title">
+  <div class="container">
+    <h2 class="section-title" id="models-title">Другие модели</h2>
+    <div class="models__grid">
+      @include('model-card.html', {
+        "photo": "pulsar-x2", "brand": "Pulsar", "model": "X2 CrazyLight 2 PRX",
+        "color": "Синий", "weight": "35 г", "sensor": "XS-1", "dpi": "32 000 DPI",
+        "connection": "2,4 ГГц / USB-C", "frequency": "8 000 Гц"
+      })
+      @include('model-card.html', {
+        "photo": "viper-v3", "brand": "Razer", "model": "Viper V3 Pro",
+        "color": "Чёрный", "weight": "54 г", "sensor": "Focus Pro 35K Gen-2", "dpi": "35 000 DPI",
+        "connection": "HyperSpeed Wireless", "frequency": "8 000 Гц"
+      })
+      @include('model-card.html', {
+        "photo": "superlight-pink", "brand": "Logitech", "model": "G Pro X Superlight 2",
+        "color": "Розовый", "weight": "60 г", "sensor": "HERO 2", "dpi": "44 000 DPI",
+        "connection": "LIGHTSPEED 2,4 ГГц", "frequency": "8 000 Гц"
+      })
+    </div>
+  </div>
+</section>
