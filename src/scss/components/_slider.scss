@@ -1,4 +1,3 @@
-@use '../vars' as *;
 @use '../mixins' as *;
 
 .slider {
@@ -9,7 +8,7 @@
   height: var(--dial-size);
   transform: translate(-50%, -50%);
 
-  :focus-visible { outline-color: $cyan; }
+  :focus-visible { outline-color: var(--cyan-color); }
   [hidden] { display: none; }
 
   &__stage {
@@ -59,14 +58,14 @@
       width: 8px;
       height: 8px;
       border-radius: 4px;
-      background: #86bffa;
+      background: var(--slider-dot-color);
 
       @include motion { transition: width 180ms; }
     }
 
     &[aria-pressed='true']::after {
       width: 24px;
-      background: $white;
+      background: var(--white-color);
     }
   }
 

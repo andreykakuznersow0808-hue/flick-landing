@@ -2,7 +2,7 @@
 @use '../mixins' as *;
 
 .models {
-  background-color: $ice;
+  background-color: var(--ice-color);
   padding-block: var(--section-padding) 75px;
 
   &__grid {
@@ -37,7 +37,7 @@
     height: var(--stage-height);
     overflow: hidden;
     border-radius: 18px;
-    background: $white;
+    background: var(--white-color);
   }
 
   &__photo {
@@ -59,7 +59,7 @@
 
   &__brand {
     font-size: 15px;
-    color: $muted;
+    color: var(--muted-color);
   }
 
   &__name {
@@ -76,7 +76,7 @@
   &[open] &__photo { transform: none; }
 
   &[open] &__name,
-  &__summary:hover &__name { color: $blue; }
+  &__summary:hover &__name { color: var(--blue-color); }
 
   .properties {
     margin-top: gap('medium');
@@ -100,10 +100,10 @@
       bottom: auto;
       top: calc(var(--stage-height) - 42px);
       right: 10px;
-      background: $ice;
+      background: var(--ice-color);
     }
 
-    &[open] .disclosure__indicator { background: $blue; }
+    &[open] .disclosure__indicator { background: var(--blue-color); }
   }
 
   @include below('mobile') {
@@ -131,7 +131,7 @@
       width: 26px;
       height: 26px;
       transform: translateY(-50%);
-      background: $white;
+      background: var(--white-color);
     }
   }
 }

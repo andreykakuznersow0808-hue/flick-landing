@@ -1,9 +1,8 @@
-@use '../vars' as *;
 @use '../mixins' as *;
 
 .footer {
-  background: #071c40;
-  color: $white;
+  background: var(--footer-background-color);
+  color: var(--white-color);
 
   &__inner {
     @include row(12px, space-between);
@@ -12,18 +11,18 @@
   }
 
   .logo {
-    color: $white;
+    color: var(--white-color);
 
-    svg { color: $cyan; }
+    svg { color: var(--cyan-color); }
   }
 
   &__copyright {
-    color: #a9bfdd;
+    color: var(--copyright-color);
     font-size: 14px;
   }
 
   &__contact {
-    color: $cyan;
+    color: var(--cyan-color);
     padding-block: 12px;
     text-underline-offset: 4px;
     font-weight: 600;
@@ -31,7 +30,7 @@
     &:hover { text-decoration: underline; }
   }
 
-  :focus-visible { outline-color: $cyan; }
+  :focus-visible { outline-color: var(--cyan-color); }
 
   @include below('tablet') {
     &__inner { min-height: 108px; }

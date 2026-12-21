@@ -1,16 +1,15 @@
-@use '../vars' as *;
 @use '../mixins' as *;
 
 .logo {
   @include row(3px);
 
-  color: $blue;
+  color: var(--blue-color);
   font-size: 28px;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.057em;
 
-  svg { color: $navy; }
+  svg { color: var(--navy-color); }
 
   @include below('mobile') {
     font-size: 24px;
@@ -25,7 +24,7 @@
 .header {
   position: relative;
   z-index: 2;
-  background: $white;
+  background: var(--white-color);
 
   &__inner {
     @include row(0, space-between);
@@ -43,7 +42,7 @@
     font-weight: 600;
 
     @include motion { transition: color 180ms; }
-    &:hover { color: $blue; }
+    &:hover { color: var(--blue-color); }
   }
 
   @include below('tablet') {
@@ -61,14 +60,14 @@
     &__nav {
       width: 100%;
       padding-bottom: 16px;
-      background: $white;
+      background: var(--white-color);
     }
 
     .burger:not([hidden]) + &__nav {
       position: absolute;
       inset: 100% 0 auto;
       padding-inline: var(--gutter);
-      box-shadow: 0 18px 24px rgb(6 29 72 / 15%);
+      box-shadow: 0 18px 24px var(--menu-shadow-color);
     }
 
     .burger:not([hidden])[aria-expanded='false'] + &__nav { display: none; }
@@ -76,7 +75,7 @@
     &__list { display: block; }
 
     &__link {
-      border-top: 1px solid $line;
+      border-top: 1px solid var(--border-color);
       padding-block: 15px;
       font-size: 18px;
     }
@@ -94,8 +93,8 @@
   }
 }
 
-body:not(:has(main section:target)) [href='#overview'] { color: $blue; }
+body:not(:has(main section:target)) [href='#overview'] { color: var(--blue-color); }
 
 @each $section in overview, technologies, specifications, models {
-  body:has(##{$section}:target) [href='##{$section}'] { color: $blue; }
+  body:has(##{$section}:target) [href='##{$section}'] { color: var(--blue-color); }
 }

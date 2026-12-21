@@ -1,13 +1,41 @@
 @use 'sass:map';
 
-$ink: #0b1930;
-$navy: #082454;
-$blue: #086cf5;
-$cyan: #7ce2ff;
-$ice: #ebf1f8;
-$white: #fff;
-$muted: #566980;
-$line: #d1dceb;
+:root {
+  // Основная палитра
+  --white-color: #fff;
+  --blue-color: #086cf5;
+  --navy-color: #082454;
+  --cyan-color: #7ce2ff;
+  --ice-color: #ebf1f8;
+  --text-color: #0b1930;
+  --muted-color: #566980;
+  --border-color: #d1dceb;
+  --error-color: #b9302d;
+
+  // Градиенты и цвета отдельных компонентов
+  --overview-glow-color: #83e7ff;
+  --overview-sky-color: #1b9bff;
+  --overview-blue-color: #0064eb;
+  --overview-deep-color: #053a9a;
+  --overview-edge-color: #061d48;
+  --overview-text-color: #d6edff;
+  --slider-dot-color: #86bffa;
+  --sensor-glow-color: #47cdff;
+  --sensor-blue-color: #0873f9;
+  --sensor-edge-color: #043696;
+  --sensor-text-color: #d8efff;
+  --dimension-line-color: #859cb8;
+  --footer-background-color: #071c40;
+  --copyright-color: #a9bfdd;
+
+  // Тени, затемнение и фокус
+  --photo-shadow-color: rgb(0 25 69 / 36%);
+  --menu-shadow-color: rgb(6 29 72 / 15%);
+  --dialog-shadow-color: rgb(6 29 72 / 22%);
+  --backdrop-color: rgb(6 29 72 / 60%);
+  --focus-ring-color: color-mix(in srgb, var(--blue-color) 18%, transparent);
+}
+
 $font: 'Inter', arial, sans-serif;
 $content-width: 1280px;
 $breakpoints: ('tablet': 1100px, 'mobile': 700px);

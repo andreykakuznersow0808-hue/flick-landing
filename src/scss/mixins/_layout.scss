@@ -29,5 +29,5 @@
 }
 
 @mixin photo-shadow($radius) {
-  filter: drop-shadow($radius * 0.15 $radius * 0.86 $radius * 0.55 rgb(0 25 69 / 36%));
+  filter: drop-shadow($radius * 0.15 $radius * 0.86 $radius * 0.55 var(--photo-shadow-color));
 }

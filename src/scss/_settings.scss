@@ -30,8 +30,8 @@
 body, h1, h2, h3, ul, dl, dd, p, figure { margin: 0; }
 
 body {
-  color: $ink;
-  background-color: $white;
+  color: var(--text-color);
+  background-color: var(--white-color);
   font: 500 16px/1.4 $font;
   letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
@@ -70,7 +70,7 @@ summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 
 :focus-visible {
-  outline: 3px solid $blue;
+  outline: 3px solid var(--blue-color);
   outline-offset: 4px;
 }
 
@@ -80,7 +80,7 @@ summary::-webkit-details-marker { display: none; }
   top: 12px;
   left: 12px;
   padding: 12px 20px;
-  background-color: $white;
+  background-color: var(--white-color);
   transform: translateY(-160%);
 
   &:focus { transform: none; }
