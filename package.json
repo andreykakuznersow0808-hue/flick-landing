@@ -1,0 +1,24 @@
+{
+  "name": "flick-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FLICK — адаптивная страница Logitech G Pro X Superlight 2",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "build": "gulp build",
+    "dev": "gulp dev",
+    "start": "browser-sync start --server app --no-open --no-ui",
+    "lint": "stylelint \"src/scss/**/*.scss\" && html-validate app/index.html"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.2",
+    "gulp": "^5.0.0",
+    "gulp-file-include": "^2.3.0",
+    "gulp-sass": "^6.0.1",
+    "html-validate": "^10.0.0",
+    "sass": "^1.86.0",
+    "stylelint": "^16.16.0",
+    "stylelint-config-standard-scss": "^15.0.0"
+  }
+}
