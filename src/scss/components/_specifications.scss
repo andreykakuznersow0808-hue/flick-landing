@@ -1,0 +1,80 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.specifications {
+  --diagram-height: 388px;
+  --heading-gap: 48px;
+
+  padding-block: 78px 84px;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 45.156% minmax(0, 1fr);
+    gap: 6.56%;
+    align-items: start;
+  }
+
+  @include below('tablet') {
+    --diagram-height: 330px;
+    --heading-gap: 31px;
+
+    padding-block: var(--section-padding) 70px;
+
+    &__grid { gap: 4.55%; }
+  }
+
+  @include below('mobile') {
+    --diagram-height: 268px;
+    --heading-gap: 29px;
+
+    padding-block: 42px 48px;
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+  }
+}
+
+.properties {
+  display: grid;
+  grid-template-rows: repeat(6, minmax(46px, 1fr));
+  min-height: var(--diagram-height);
+  font-size: 18px;
+
+  &__row {
+    @include row(12px, space-between);
+
+    border-bottom: 1px solid $line;
+    padding-block: 10px;
+  }
+
+  &__label { color: $muted; }
+
+  &__value {
+    font-weight: 600;
+    text-align: right;
+  }
+
+  @include below('tablet') { font-size: 14px; }
+
+  @include below('mobile') {
+    font-size: clamp(13px, 3.59vw, 15px);
+  }
+
+  &--extra {
+    grid-template-rows: none;
+    min-height: auto;
+    font-size: 15px;
+    padding: 8px 18px 16px;
+    background: $white;
+    border-radius: 0 0 16px 16px;
+
+    @include below('tablet') {
+      padding-inline: 12px;
+      font-size: 13px;
+    }
+
+    .properties__row:last-child { border-bottom: 0; }
+  }
+}

@@ -1,0 +1,57 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.disclosure {
+  align-self: start;
+
+  &__indicator {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: $white;
+    color: $blue;
+
+    &::before,
+    &::after {
+      content: '';
+      grid-area: 1 / 1;
+      width: 14px;
+      height: 2px;
+      background: currentcolor;
+      border-radius: 1px;
+    }
+
+    &::after {
+      transform: rotate(90deg);
+
+      @include motion { transition: transform 200ms ease; }
+    }
+  }
+
+  &[open] &__indicator,
+  summary:hover &__indicator {
+    color: $white;
+    background: $blue;
+  }
+
+  &[open] &__indicator::after { transform: none; }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    @include motion {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        height: 0;
+        overflow: clip;
+        transition: height 260ms ease, content-visibility 260ms allow-discrete;
+      }
+
+      &[open]::details-content { height: auto; }
+    }
+  }
+}

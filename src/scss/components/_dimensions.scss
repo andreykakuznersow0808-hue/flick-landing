@@ -1,0 +1,81 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.dimensions {
+  --mouse-height: 275px;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--diagram-height);
+  border-radius: 20px;
+  background-color: $ice;
+
+  &__diagram {
+    display: block;
+    position: relative;
+    margin: 20px 0 0 34px;
+    color: $muted;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__photo {
+    @include photo-shadow(8px);
+
+    height: var(--mouse-height);
+    width: auto;
+  }
+
+  &__width,
+  &__length {
+    position: absolute;
+    white-space: nowrap;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background: #859cb8;
+    }
+  }
+
+  &__width {
+    inset: auto 0 calc(100% + 14px);
+    border-bottom: 1px solid #859cb8;
+    padding-bottom: 6px;
+    text-align: center;
+
+    &::before,
+    &::after {
+      width: 1px;
+      height: 10px;
+      bottom: -5px;
+    }
+
+    &::before { left: 0; }
+    &::after { right: 0; }
+  }
+
+  &__length {
+    inset: 0 calc(100% + 20px) 0 auto;
+    display: grid;
+    align-items: center;
+    border-right: 1px solid #859cb8;
+    padding-right: 10px;
+
+    &::before,
+    &::after {
+      width: 10px;
+      height: 1px;
+      right: -5px;
+    }
+
+    &::before { top: 0; }
+    &::after { bottom: 0; }
+  }
+
+  @include below('tablet') { --mouse-height: 230px; }
+
+  @include below('mobile') { --mouse-height: 182px; }
+}
