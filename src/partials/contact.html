@@ -1,0 +1,38 @@
+<div class="contact" id="contact" popover role="dialog" aria-labelledby="contact-title">
+  <div class="contact__header">
+    <h2 class="contact__title" id="contact-title">Задать вопрос</h2>
+    <button class="contact__close" type="button" popovertarget="contact" popovertargetaction="hide" aria-label="Закрыть форму">
+      <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 4l16 16M4 20 20 4"/>
+      </svg>
+    </button>
+  </div>
+  <form class="feedback" action="https://formsubmit.co/@recipient" method="post" target="_blank" rel="noopener">
+    <input type="hidden" name="_subject" value="FLICK — вопрос об игровой мыши">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+    <label class="feedback__field">
+      Ваше имя
+      <input class="feedback__input" type="text" name="name" placeholder="Как к вам обращаться?" autocomplete="name" maxlength="80" required>
+    </label>
+    <label class="feedback__field">
+      Почта для ответа
+      <input class="feedback__input" type="email" name="email" placeholder="name@example.com" autocomplete="email" maxlength="160" required>
+    </label>
+    <label class="feedback__field">
+      Модель
+      <select class="feedback__input" name="model">
+        <option>Logitech G Pro X Superlight 2</option>
+        <option>Pulsar X2 CrazyLight 2 PRX</option>
+        <option>Razer Viper V3 Pro</option>
+        <option>Помогите выбрать мышь</option>
+      </select>
+    </label>
+    <label class="feedback__field">
+      Вопрос
+      <textarea class="feedback__input" name="message" placeholder="Что вы хотите узнать?" rows="4" minlength="5" maxlength="1500" required></textarea>
+    </label>
+    <p class="feedback__note">@if (recipient) {Сообщение будет передано через FormSubmit. Подтверждение откроется в новой вкладке.}@if (!recipient) {Отправка временно недоступна. Адрес получателя ещё не настроен.}</p>
+    <button class="feedback__submit" type="submit"@if (!recipient) { disabled}>Отправить вопрос</button>
+  </form>
+</div>

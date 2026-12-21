@@ -1,0 +1,97 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.contact {
+  width: min(480px, 100% - 32px);
+  max-height: 92dvh;
+  padding: clamp(18px, 4vw, 32px);
+  border: none;
+  border-radius: 22px;
+  background-color: $white;
+  color: $ink;
+  box-shadow: 0 18px 60px rgb(6 29 72 / 22%);
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgb(6 29 72 / 60%);
+  }
+
+  &__header {
+    @include row(12px, space-between);
+
+    margin-bottom: gap('large');
+  }
+
+  &__title {
+    font-size: clamp(22px, 5vw, 30px);
+    letter-spacing: -0.045em;
+  }
+
+  &__close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $ice;
+
+    &:hover { color: $blue; }
+  }
+}
+
+.feedback {
+  display: grid;
+  gap: gap('medium');
+
+  &__field {
+    display: grid;
+    min-width: 0;
+    gap: gap('small');
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__input {
+    min-width: 0;
+    width: 100%;
+    padding: 12px;
+    font-weight: 400;
+    font-size: 16px;
+    background: $white;
+    border: 1px solid $line;
+    border-radius: 10px;
+    resize: vertical;
+
+    &:focus {
+      border-color: $blue;
+      outline: 2px solid rgba($blue, 0.18);
+      outline-offset: 1px;
+    }
+
+    &:user-invalid { border-color: #b9302d; }
+    &::placeholder { color: $muted; }
+  }
+
+  &__note {
+    font-size: 14px;
+    color: $muted;
+  }
+
+  &__submit {
+    border-radius: 10px;
+    padding: 14px 20px;
+    color: $white;
+    background-color: $blue;
+    font-weight: 700;
+
+    @include motion { transition: background-color 200ms; }
+
+    &:hover { background-color: $navy; }
+
+    &:disabled {
+      background-color: $ice;
+      color: $muted;
+      cursor: not-allowed;
+    }
+  }
+}

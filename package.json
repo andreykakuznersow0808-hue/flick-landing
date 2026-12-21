@@ -8,7 +8,7 @@
   "scripts": {
     "build": "gulp build",
     "dev": "gulp dev",
-    "start": "browser-sync start --server app --no-open --no-ui",
+    "start": "browser-sync start --server app --no-open --no-ui --no-notify",
     "lint": "stylelint \"src/scss/**/*.scss\" && html-validate app/index.html"
   },
   "devDependencies": {
