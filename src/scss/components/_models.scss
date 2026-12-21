@@ -3,7 +3,7 @@
 
 .models {
   background-color: $ice;
-  padding-block: var(--section-padding) 74px;
+  padding-block: var(--section-padding) 75px;
 
   &__grid {
     @include columns(3);
@@ -11,7 +11,7 @@
     align-items: start;
   }
 
-  @include below('tablet') { padding-bottom: 52px; }
+  @include below('tablet') { padding-bottom: 54px; }
 
   @include below('mobile') {
     --heading-gap: 26px;
