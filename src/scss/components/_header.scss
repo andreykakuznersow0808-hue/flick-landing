@@ -15,7 +15,10 @@
   @include below('mobile') {
     font-size: 24px;
 
-    svg { width: 30px; height: 26px; }
+    svg {
+      width: 30px;
+      height: 26px;
+    }
   }
 }
 

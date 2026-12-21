@@ -1,0 +1,135 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.overview {
+  --center-x: calc(50% + min(23.61vw, 340px));
+  --center-y: 46.61%;
+  --light-size: 63% 109%;
+  --dial-size: min(37.5vw, 540px);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse var(--light-size) at var(--center-x) var(--center-y),
+    #83e7ff, #1b9bff 22%, #0064eb 47%, #053a9a 72%, #061d48
+  );
+  color: $white;
+
+  &::before,
+  &::after {
+    content: '';
+    z-index: -1;
+    position: absolute;
+    left: var(--center-x);
+    top: var(--center-y);
+    background: center / contain no-repeat;
+  }
+
+  &::before {
+    width: calc(var(--dial-size) * 124 / 54);
+    aspect-ratio: 4 / 3;
+    transform: translate(-43.55%, -39.78%);
+    background-image: url('../img/decor/rays.svg');
+  }
+
+  &::after {
+    width: var(--dial-size);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background-image: url('../img/decor/dial.svg');
+  }
+
+  &__inner {
+    @include row;
+
+    min-height: clamp(520px, 43.056vw, 620px);
+  }
+
+  &__brand {
+    @include row(gap('medium'));
+
+    color: $cyan;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+
+    &::before {
+      content: '';
+      width: 42px;
+      height: 3px;
+      border-radius: 1px;
+      background: currentcolor;
+    }
+  }
+
+  &__title {
+    margin-block: 27px 28px;
+    font-size: min(6.32vw, 91px);
+    text-transform: uppercase;
+    line-height: 0.97;
+    font-weight: 800;
+    letter-spacing: -0.056em;
+  }
+
+  &__description {
+    color: #d6edff;
+    font-size: 23px;
+    line-height: 1.2;
+  }
+
+  @include below('tablet') {
+    --light-size: 67% 93%;
+    --center-x: 74.09%;
+    --center-y: 47.27%;
+    --dial-size: min(45.7vw, 420px);
+
+    &__inner { min-height: max(476px, 47vw); }
+
+    &__brand {
+      gap: 12px;
+      font-size: 14px;
+
+      &::before { width: 30px; }
+    }
+
+    &__title {
+      margin-block: 22px 24px;
+      font-size: 6.38vw;
+      line-height: 1;
+    }
+
+    &__description { font-size: 18px; }
+  }
+
+  @include below('mobile') {
+    --light-size: 102% 59%;
+    --center-x: 50%;
+    --dial-size: clamp(260px, 77.54vw, 360px);
+    --center-y: calc(var(--dial-size) * 0.5423);
+
+    &__inner {
+      padding-top: calc(var(--center-y) * 2 + 16px);
+      padding-bottom: 48px;
+      justify-content: center;
+      text-align: center;
+      min-height: 0;
+    }
+
+    &__brand {
+      justify-content: center;
+      font-size: 13px;
+
+      &::before { display: none; }
+    }
+
+    &__title {
+      margin-block: 12px 18px;
+      font-size: min(11.28vw, 54px);
+    }
+
+    &__description { font-size: 16px; }
+  }
+}

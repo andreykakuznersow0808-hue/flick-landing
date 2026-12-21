@@ -2,7 +2,9 @@
 @use '../vars' as *;
 
 @mixin below($screen) {
-  @media (width < map.get($breakpoints, $screen)) {
+  $width: map.get($breakpoints, $screen);
+
+  @media (width < $width) {
     @content;
   }
 }

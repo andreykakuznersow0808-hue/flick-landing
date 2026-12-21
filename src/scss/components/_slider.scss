@@ -1,0 +1,89 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.slider {
+  position: absolute;
+  top: var(--center-y);
+  left: var(--center-x);
+  width: min(var(--dial-size) * 1.1, 100%);
+  height: var(--dial-size);
+  transform: translate(-50%, -50%);
+
+  :focus-visible { outline-color: $cyan; }
+  [hidden] { display: none; }
+
+  &__stage {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+  }
+
+  &__photo {
+    @include photo-shadow(32px);
+
+    width: auto;
+    height: calc(var(--dial-size) * 0.9315);
+    transform: rotate(27deg);
+    pointer-events: none;
+
+    &--side {
+      height: calc(var(--dial-size) * 0.325);
+      transform: rotate(-12deg);
+    }
+
+    @include motion {
+      animation: reveal-angle 240ms ease-out;
+    }
+  }
+
+  &__controls {
+    @include row(0, center);
+
+    position: absolute;
+    top: calc(100% - 13px);
+    width: 100%;
+  }
+
+  &__dot {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 40px;
+
+    &::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 4px;
+      background: #86bffa;
+
+      @include motion { transition: width 180ms; }
+    }
+
+    &[aria-pressed='true']::after {
+      width: 24px;
+      background: $white;
+    }
+  }
+
+  @include below('tablet') {
+    &__photo { @include photo-shadow(20px); }
+
+    &__controls { top: calc(100% - 4px); }
+  }
+
+  @include below('mobile') {
+    &__controls { top: calc(100% - 19px); }
+  }
+}
+
+@keyframes reveal-angle {
+  from {
+    opacity: 0.45;
+    scale: 0.96;
+  }
+}
