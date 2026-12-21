@@ -1,0 +1,34 @@
+@use 'layout' as *;
+
+@mixin burger {
+  position: relative;
+  width: 44px;
+  height: 44px;
+
+  &::before,
+  &::after,
+  &__line {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 21px;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentcolor;
+
+    @include motion {
+      transition: transform 180ms ease;
+    }
+  }
+
+  &::before { transform: translateY(-7px); }
+  &::after { transform: translateY(7px); }
+
+  &[aria-expanded='true'] {
+    &::before { transform: rotate(45deg); }
+    &::after { transform: rotate(-45deg); }
+  }
+
+  &[aria-expanded='true'] &__line { transform: scaleX(0); }
+}

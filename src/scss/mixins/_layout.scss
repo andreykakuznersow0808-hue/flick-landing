@@ -1,0 +1,31 @@
+@use 'sass:map';
+@use '../vars' as *;
+
+@mixin below($screen) {
+  @media (width < map.get($breakpoints, $screen)) {
+    @content;
+  }
+}
+
+@mixin row($gap: 0, $justify: flex-start) {
+  display: flex;
+  align-items: center;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+@mixin columns($count, $gap: var(--grid-gap)) {
+  display: grid;
+  grid-template-columns: repeat($count, minmax(0, 1fr));
+  gap: $gap;
+}
+
+@mixin motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin photo-shadow($radius) {
+  filter: drop-shadow($radius * 0.15 $radius * 0.86 $radius * 0.55 rgb(0 25 69 / 36%));
+}

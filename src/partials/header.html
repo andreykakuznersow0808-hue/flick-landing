@@ -1,0 +1,16 @@
+<header class="header">
+  <div class="container header__inner">
+    @include('logo.html')
+    <button class="burger" type="button" aria-label="Меню разделов" aria-expanded="false" aria-controls="navigation" data-burger hidden>
+      <span class="burger__line"></span>
+    </button>
+    <nav class="header__nav" aria-label="Разделы страницы" id="navigation" data-menu>
+      <ul class="header__list">
+        <li><a class="header__link" href="#overview" data-menu-item>Обзор</a></li>
+        <li><a class="header__link" href="#technologies" data-menu-item>Технологии</a></li>
+        <li><a class="header__link" href="#specifications" data-menu-item>Характеристики</a></li>
+        <li><a class="header__link" href="#models" data-menu-item>Другие модели</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

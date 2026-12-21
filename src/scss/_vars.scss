@@ -1,0 +1,18 @@
+@use 'sass:map';
+
+$ink: #0b1930;
+$navy: #082454;
+$blue: #086cf5;
+$cyan: #7ce2ff;
+$ice: #ebf1f8;
+$white: #fff;
+$muted: #566980;
+$line: #d1dceb;
+$font: 'Inter', Arial, sans-serif;
+$content-width: 1280px;
+$breakpoints: ('tablet': 1100px, 'mobile': 700px);
+$space: ('small': 8px, 'medium': 16px, 'large': 24px);
+
+@function gap($size) {
+  @return map.get($space, $size);
+}
