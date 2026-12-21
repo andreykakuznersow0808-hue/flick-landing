@@ -1,0 +1,133 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.technologies {
+  padding-block: var(--section-padding) 76px;
+  background-color: $ice;
+
+  &__grid { @include columns(2); }
+
+  @include below('tablet') { padding-bottom: 64px; }
+
+  @include below('mobile') {
+    padding-bottom: 46px;
+
+    &__grid {
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin-inline: auto;
+    }
+  }
+}
+
+.technology {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  min-height: clamp(360px, 29.445vw, 424px);
+  padding: clamp(28px, 2.64vw, 38px);
+  background: $white;
+
+  &__title {
+    font-size: clamp(28px, 2.36vw, 34px);
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+  }
+
+  &__text {
+    margin-top: 15px;
+    color: $muted;
+    font-size: 18px;
+    line-height: 1.44;
+  }
+
+  &--sensor {
+    color: $white;
+    background: radial-gradient(ellipse 91% 122% at 58% 104%, #47cdff, #0873f9 49%, #043696);
+  }
+
+  &--sensor &__text { color: #d8efff; }
+
+  &__sensor {
+    z-index: -1;
+    position: absolute;
+    top: 81.5%;
+    left: 55%;
+    width: min(111%, 470px);
+    height: 111%;
+    transform: translate(-50%, -50%);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: 81%;
+      aspect-ratio: 820 / 380;
+      transform: translate(-50%, -50%);
+      background: url('../img/decor/orbits.svg') center / contain no-repeat;
+    }
+
+    &::after {
+      height: 14%;
+      aspect-ratio: 1;
+      background-image: url('../img/decor/crosshair.svg');
+    }
+  }
+
+  &__base {
+    @include photo-shadow(18px);
+
+    height: 100%;
+    width: auto;
+    margin-inline: auto;
+    transform: translate(-6.6%, 1.5%) rotate(69deg);
+  }
+
+  &--switches::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 214px;
+    top: 67%;
+    left: 0;
+    z-index: -1;
+    transform: translateY(-50%);
+    background: url('../img/decor/pulse.svg') center / 100% 100% no-repeat;
+  }
+
+  &__side {
+    @include photo-shadow(16px);
+
+    position: absolute;
+    left: 50%;
+    top: 69%;
+    width: 79.75%;
+    transform: translate(-50%, -50%) rotate(-9deg);
+  }
+
+  @include below('tablet') {
+    border-radius: 18px;
+    padding: 22px;
+    min-height: max(316px, 33vw);
+
+    &__sensor { height: 104%; }
+    &__title { font-size: 24px; }
+
+    &__text {
+      margin-top: 11px;
+      font-size: 15px;
+    }
+  }
+
+  @include below('mobile') {
+    min-height: clamp(302px, 75vw, 380px);
+    padding: min(5.64vw, 22px);
+
+    &__sensor { height: 109%; }
+    &__title { font-size: clamp(21px, 6.15vw, 26px); }
+    &__text { font-size: clamp(14px, 3.85vw, 16px); }
+  }
+}

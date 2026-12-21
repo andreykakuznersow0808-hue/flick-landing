@@ -1,0 +1,75 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.highlights {
+  --icon-size: 41px;
+  --icon-gap: 21px;
+  --divider-offset: 43px;
+
+  display: grid;
+  grid-template-columns: 23.6% 28% 26% 1fr;
+  align-items: center;
+  min-height: 172px;
+  padding-block: 24px;
+
+  &__item {
+    display: flex;
+    flex-direction: column-reverse;
+    position: relative;
+    gap: 6px;
+    padding-left: calc(var(--icon-size) + var(--icon-gap));
+
+    & + &::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--divider-offset));
+      top: 0;
+      width: 1px;
+      height: 100%;
+      background: $line;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: var(--icon-size);
+    transform: translateY(-50%);
+  }
+
+  &__label { color: $muted; }
+
+  &__value {
+    font-size: clamp(24px, 2.22vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+  }
+
+  @include below('tablet') {
+    --icon-size: 28px;
+    --icon-gap: 12px;
+    --divider-offset: 16px;
+
+    min-height: 134px;
+    grid-template-columns: 22.3% 27.8% 25.9% 1fr;
+
+    &__value { font-size: 21px; }
+    &__label { font-size: 13px; }
+  }
+
+  @include below('mobile') {
+    --icon-size: clamp(20px, 6.67vw, 26px);
+    --icon-gap: 10px;
+
+    @include columns(2, 20px var(--grid-gap));
+
+    min-height: 193px;
+    padding-block: 20px 30px;
+
+    &__item + &__item::before { display: none; }
+    &__value { font-size: clamp(16px, 4.87vw, 19px); }
+    &__label { font-size: clamp(10px, 3.08vw, 12px); }
+  }
+}
