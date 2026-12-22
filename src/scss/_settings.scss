@@ -65,9 +65,7 @@ button {
   background: transparent;
 }
 
-button, summary, select { cursor: pointer; }
-summary { list-style: none; }
-summary::-webkit-details-marker { display: none; }
+  button, select { cursor: pointer; }
 
 :focus-visible {
   outline: 3px solid var(--blue-color);
