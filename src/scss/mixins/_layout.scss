@@ -8,7 +8,6 @@
     @content;
   }
 }
-
 @mixin row($gap: 0, $justify: flex-start) {
   display: flex;
   align-items: center;
@@ -28,6 +27,3 @@
   }
 }
 
-@mixin photo-shadow($radius) {
-  filter: drop-shadow($radius * 0.15 $radius * 0.86 $radius * 0.55 var(--photo-shadow-color));
-}

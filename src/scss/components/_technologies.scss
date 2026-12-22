@@ -80,8 +80,6 @@
   }
 
   &__base {
-    @include photo-shadow(18px);
-
     height: 100%;
     width: auto;
     margin-inline: auto;
@@ -101,8 +99,6 @@
   }
 
   &__side {
-    @include photo-shadow(16px);
-
     position: absolute;
     left: 50%;
     top: 69%;

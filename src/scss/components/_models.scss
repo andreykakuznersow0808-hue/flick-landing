@@ -37,8 +37,6 @@
   }
 
   &__photo {
-    @include photo-shadow(6px);
-
     width: auto;
     height: calc(var(--stage-height) * 0.75);
     transform: rotate(var(--angle));

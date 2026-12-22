@@ -28,10 +28,7 @@
   --footer-background-color: #071c40;
   --copyright-color: #a9bfdd;
 
-  // Тени, затемнение и фокус
-  --photo-shadow-color: rgb(0 25 69 / 36%);
-  --menu-shadow-color: rgb(6 29 72 / 15%);
-  --dialog-shadow-color: rgb(6 29 72 / 22%);
+  // Затемнение и фокус
   --backdrop-color: rgb(6 29 72 / 60%);
   --focus-ring-color: color-mix(in srgb, var(--blue-color) 18%, transparent);
 }

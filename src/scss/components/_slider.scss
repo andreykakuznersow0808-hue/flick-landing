@@ -22,8 +22,6 @@
   }
 
   &__photo {
-    @include photo-shadow(32px);
-
     width: auto;
     height: calc(var(--dial-size) * 0.9315);
     transform: rotate(27deg);
@@ -70,7 +68,6 @@
   }
 
   @include below('tablet') {
-    &__photo { @include photo-shadow(20px); }
 
     &__controls { top: calc(100% - 4px); }
   }
