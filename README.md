@@ -51,7 +51,8 @@ src/
     _settings.scss          Общие стили, контейнер и заголовки
     mixins/                 Сетка, медиазапросы, анимация и бургер
     components/             Стили отдельных компонентов
-  js/components/            burger.js и slider.js
+  js/components/            slider.js
+  js/functions/             burger.js и вспомогательные функции
   img/                      Фотографии мышей, иконки и декор из макета
   resources/fonts/          WOFF2 и лицензия Inter
 gulp/tasks.js               HTML, Sass и копирование ресурсов

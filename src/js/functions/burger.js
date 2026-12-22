@@ -1,5 +1,5 @@
-import { disableScroll } from '../functions/disable-scroll.js';
-import { enableScroll } from '../functions/enable-scroll.js';
+import { disableScroll } from './disable-scroll.js';
+import { enableScroll } from './enable-scroll.js';
 
 (function(){
   const burger = document?.querySelector('[data-burger]');
