@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="350" viewBox="0 0 520 350">
+  <image href="mice/superlight-top.png" x="220" y="61" width="125" height="245"/>
+  <g fill="none" stroke="#859cb8" stroke-width="1">
+    <path d="M220 44v10M345 44v10M220 49h125"/>
+    <path d="M199 61h10M199 306h10M204 61v245"/>
+  </g>
+  <g fill="#566980" font-family="Arial, sans-serif" font-size="13" font-weight="600">
+    <text x="282.5" y="36" text-anchor="middle">63,5 мм</text>
+    <text x="187" y="187" text-anchor="end">125 мм</text>
+  </g>
+</svg>
