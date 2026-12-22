@@ -1,10 +1,7 @@
 import { parallel, series, watch } from 'gulp';
 import { rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import sync from 'browser-sync';
 import { html, styles, assets, resources } from './gulp/tasks.js';
-
-if (existsSync('.env')) process.loadEnvFile();
 
 const clean = () => rm('app', { recursive: true, force: true });
 export const build = series(clean, parallel(html, styles, assets, resources));

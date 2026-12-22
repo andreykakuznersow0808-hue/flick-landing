@@ -1,0 +1,35 @@
+<div class="form" id="form" popover role="dialog" aria-labelledby="form-title">
+  <div class="form__header">
+    <h2 class="form__title" id="form-title">Задать вопрос</h2>
+    <button class="form__close" type="button" popovertarget="form" popovertargetaction="hide" aria-label="Закрыть форму">
+      <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 4l16 16M4 20 20 4"/>
+      </svg>
+    </button>
+  </div>
+  <div class="form__body">
+    <label class="form__field">
+      Ваше имя
+      <input class="form__input" type="text" name="name" placeholder="Как к вам обращаться?" autocomplete="name">
+    </label>
+    <label class="form__field">
+      Почта для ответа
+      <input class="form__input" type="text" name="email" placeholder="name@example.com" autocomplete="email">
+    </label>
+    <label class="form__field">
+      Модель
+      <select class="form__input" name="model">
+        <option>Logitech G Pro X Superlight 2</option>
+        <option>Pulsar X2 CrazyLight 2 PRX</option>
+        <option>Razer Viper V3 Pro</option>
+        <option>Помогите выбрать мышь</option>
+      </select>
+    </label>
+    <label class="form__field">
+      Вопрос
+      <textarea class="form__input" name="message" placeholder="Что вы хотите узнать?" rows="4"></textarea>
+    </label>
+    <p class="form__note">Форма добавлена для примера оформления.</p>
+    <button class="form__submit" type="button">Отправить вопрос</button>
+  </div>
+</div>

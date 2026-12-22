@@ -21,7 +21,7 @@
     font-size: 14px;
   }
 
-  &__contact {
+  &__form {
     color: var(--cyan-color);
     padding-block: 12px;
     text-underline-offset: 4px;
@@ -45,7 +45,7 @@
       padding-block: 12px;
     }
 
-    &__contact { justify-self: end; }
+    &__form { justify-self: end; }
 
     &__copyright {
       grid-column: 1 / -1;

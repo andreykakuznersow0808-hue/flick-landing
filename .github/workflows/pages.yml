@@ -24,12 +24,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          FORM_RECIPIENT: ${{ vars.FORM_RECIPIENT }}
       - run: npm run lint
       - name: Проверить лимит JavaScript страницы
         run: |
-          js=$(cat src/js/components/burger.js src/js/components/slider.js | wc -c)
+          js=$(cat src/js/functions/burger.js src/js/components/slider.js | wc -c)
           total=$(git ls-files -z '*.js' '*.html' '*.scss' | xargs -0 cat | wc -c)
           echo "JavaScript: $js / $total bytes"
           test $((js * 10)) -le "$total"
