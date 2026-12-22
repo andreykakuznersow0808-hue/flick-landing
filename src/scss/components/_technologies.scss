@@ -49,6 +49,23 @@
 
   &--sensor &__text { color: $sensor-text-color; }
 
+  &__sensor {
+    z-index: -1;
+    position: absolute;
+    top: 81.5%;
+    left: 55%;
+    width: min(111%, 470px);
+    height: 111%;
+    transform: translate(-50%, -50%);
+  }
+
+  &__base {
+    height: 100%;
+    width: auto;
+    margin-inline: auto;
+    transform: translate(-6.6%, 1.5%) rotate(69deg);
+  }
+
   &--switches::before {
     content: '';
     position: absolute;
@@ -74,6 +91,7 @@
     padding: 22px;
     min-height: max(316px, 33vw);
 
+    &__sensor { height: 104%; }
     &__title { font-size: 24px; }
 
     &__text {
@@ -86,6 +104,7 @@
     min-height: clamp(302px, 75vw, 380px);
     padding: min(5.64vw, 22px);
 
+    &__sensor { height: 109%; }
     &__title { font-size: clamp(21px, 6.15vw, 26px); }
     &__text { font-size: clamp(14px, 3.85vw, 16px); }
   }
