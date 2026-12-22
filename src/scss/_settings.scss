@@ -1,12 +1,12 @@
 :root {
   --gutter: 5.5556vw;
-  --grid-gap: #{gap('large')};
+  --grid-gap: #{$gap-large};
   --section-padding: 72px;
   --heading-gap: 32px;
 
   @include below('tablet') {
     --gutter: 4.1667vw;
-    --grid-gap: #{gap('medium')};
+    --grid-gap: #{$gap-medium};
     --section-padding: 52px;
     --heading-gap: 21px;
   }

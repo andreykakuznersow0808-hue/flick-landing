@@ -33,13 +33,6 @@
 
 $font: 'Inter', arial, sans-serif;
 $content-width: 1280px;
-
-@function gap($size) {
-  @if $size == 'small' { @return 8px; }
-
-  @if $size == 'medium' { @return 16px; }
-
-  @if $size == 'large' { @return 24px; }
-
-  @error 'Unknown gap: #{$size}';
-}
+$gap-small: 8px;
+$gap-medium: 16px;
+$gap-large: 24px;

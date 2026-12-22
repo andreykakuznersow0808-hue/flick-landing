@@ -15,7 +15,7 @@
   &__header {
     @include row(12px, space-between);
 
-    margin-bottom: gap('large');
+    margin-bottom: $gap-large;
   }
 
   &__title {
@@ -37,13 +37,13 @@
 
 .form__body {
   display: grid;
-  gap: gap('medium');
+  gap: $gap-medium;
 }
 
 .form__field {
   display: grid;
   min-width: 0;
-  gap: gap('small');
+  gap: $gap-small;
   font-size: 14px;
   font-weight: 600;
 }
