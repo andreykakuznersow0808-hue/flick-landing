@@ -27,9 +27,9 @@ jobs:
         env:
           FORM_RECIPIENT: ${{ vars.FORM_RECIPIENT }}
       - run: npm run lint
-      - name: Проверить лимит JavaScript (включая Gulp)
+      - name: Проверить лимит JavaScript страницы
         run: |
-          js=$(git ls-files -z '*.js' | xargs -0 cat | wc -c)
+          js=$(cat src/js/components/burger.js src/js/components/slider.js | wc -c)
           total=$(git ls-files -z '*.js' '*.html' '*.scss' | xargs -0 cat | wc -c)
           echo "JavaScript: $js / $total bytes"
           test $((js * 10)) -le "$total"

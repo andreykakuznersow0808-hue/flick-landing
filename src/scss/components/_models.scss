@@ -1,4 +1,3 @@
-@use '../vars' as *;
 @use '../mixins' as *;
 
 .models {
@@ -26,10 +25,7 @@
   --stage-height: min(18.89vw, 272px);
   --angle: 14deg;
 
-  &__summary {
-    position: relative;
-    border-radius: 18px;
-  }
+  &__summary { border-radius: 18px; }
 
   &__stage {
     display: grid;
@@ -68,20 +64,7 @@
     line-height: 1.2;
   }
 
-  .disclosure__indicator {
-    right: 0;
-    bottom: 8px;
-  }
-
-  &[open] &__photo { transform: none; }
-
-  &[open] &__name,
   &__summary:hover &__name { color: var(--blue-color); }
-
-  .properties {
-    margin-top: gap('medium');
-    border-radius: 16px;
-  }
 
   @include below('tablet') {
     --stage-height: max(178px, 20vw);
@@ -96,14 +79,6 @@
       padding-right: 0;
     }
 
-    .disclosure__indicator {
-      bottom: auto;
-      top: calc(var(--stage-height) - 42px);
-      right: 10px;
-      background: var(--ice-color);
-    }
-
-    &[open] .disclosure__indicator { background: var(--blue-color); }
   }
 
   @include below('mobile') {
@@ -124,14 +99,5 @@
     }
 
     &__name { font-size: clamp(15px, 4.36vw, 17px); }
-
-    .disclosure__indicator {
-      right: 0;
-      top: 50%;
-      width: 26px;
-      height: 26px;
-      transform: translateY(-50%);
-      background: var(--white-color);
-    }
   }
 }
