@@ -24,7 +24,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-body, h1, h2, h3, ul, dl, dd, p, figure { margin: 0; }
+body, h1, h2, h3, ul, p, figure { margin: 0; }
 
 body {
   color: $text-color;
