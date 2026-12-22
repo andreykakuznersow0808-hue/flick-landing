@@ -1,5 +1,5 @@
 .models {
-  background-color: var(--ice-color);
+  background-color: $ice-color;
   padding-block: var(--section-padding) 75px;
 
   &__grid {
@@ -31,7 +31,7 @@
     height: var(--stage-height);
     overflow: hidden;
     border-radius: 18px;
-    background: var(--white-color);
+    background: $white-color;
   }
 
   &__photo {
@@ -51,7 +51,7 @@
 
   &__brand {
     font-size: 15px;
-    color: var(--muted-color);
+    color: $muted-color;
   }
 
   &__name {
@@ -61,7 +61,7 @@
     line-height: 1.2;
   }
 
-  &__summary:hover &__name { color: var(--blue-color); }
+  &__summary:hover &__name { color: $blue-color; }
 
   @include below('tablet') {
     --stage-height: max(178px, 20vw);

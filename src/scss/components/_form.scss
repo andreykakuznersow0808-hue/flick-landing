@@ -4,12 +4,12 @@
   padding: clamp(18px, 4vw, 32px);
   border: none;
   border-radius: 22px;
-  background-color: var(--white-color);
-  color: var(--text-color);
+  background-color: $white-color;
+  color: $text-color;
   overscroll-behavior: contain;
 
   &::backdrop {
-    background: var(--backdrop-color);
+    background: $backdrop-color;
   }
 
   &__header {
@@ -29,9 +29,9 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: var(--ice-color);
+    background: $ice-color;
 
-    &:hover { color: var(--blue-color); }
+    &:hover { color: $blue-color; }
   }
 }
 
@@ -54,33 +54,33 @@
   padding: 12px;
   font-weight: 400;
   font-size: 16px;
-  background: var(--white-color);
-  border: 1px solid var(--border-color);
+  background: $white-color;
+  border: 1px solid $border-color;
   border-radius: 10px;
   resize: vertical;
 
   &:focus {
-    border-color: var(--blue-color);
-    outline: 2px solid var(--focus-ring-color);
+    border-color: $blue-color;
+    outline: 2px solid $focus-ring-color;
     outline-offset: 1px;
   }
 
-  &::placeholder { color: var(--muted-color); }
+  &::placeholder { color: $muted-color; }
 }
 
 .form__note {
   font-size: 14px;
-  color: var(--muted-color);
+  color: $muted-color;
 }
 
 .form__submit {
   border-radius: 10px;
   padding: 14px 20px;
-  color: var(--white-color);
-  background-color: var(--blue-color);
+  color: $white-color;
+  background-color: $blue-color;
   font-weight: 700;
 
   @include motion { transition: background-color 200ms; }
 
-  &:hover { background-color: var(--navy-color); }
+  &:hover { background-color: $navy-color; }
 }

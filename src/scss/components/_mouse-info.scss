@@ -23,7 +23,7 @@
       top: 0;
       width: 1px;
       height: 100%;
-      background: var(--border-color);
+      background: $border-color;
     }
   }
 
@@ -35,7 +35,7 @@
     transform: translateY(-50%);
   }
 
-  &__label { color: var(--muted-color); }
+  &__label { color: $muted-color; }
 
   &__value {
     font-size: clamp(24px, 2.22vw, 32px);

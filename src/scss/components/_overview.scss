@@ -9,10 +9,10 @@
   overflow: hidden;
   background: radial-gradient(
     ellipse var(--light-size) at var(--center-x) var(--center-y),
-    var(--overview-glow-color), var(--overview-sky-color) 22%,
-    var(--overview-blue-color) 47%, var(--overview-deep-color) 72%, var(--overview-edge-color)
+    $overview-glow-color, $overview-sky-color 22%,
+    $overview-blue-color 47%, $overview-deep-color 72%, $overview-edge-color
   );
-  color: var(--white-color);
+  color: $white-color;
 
   &::before,
   &::after {
@@ -47,7 +47,7 @@
   &__brand {
     @include row($gap-medium);
 
-    color: var(--cyan-color);
+    color: $cyan-color;
     text-transform: uppercase;
     font-weight: 700;
     font-size: 18px;
@@ -73,7 +73,7 @@
   }
 
   &__description {
-    color: var(--overview-text-color);
+    color: $overview-text-color;
     font-size: 23px;
     line-height: 1.2;
   }

@@ -1,6 +1,6 @@
 .footer {
-  background: var(--footer-background-color);
-  color: var(--white-color);
+  background: $footer-background-color;
+  color: $white-color;
 
   &__inner {
     @include row(12px, space-between);
@@ -9,18 +9,18 @@
   }
 
   .logo {
-    color: var(--white-color);
+    color: $white-color;
 
-    svg { color: var(--cyan-color); }
+    svg { color: $cyan-color; }
   }
 
   &__copyright {
-    color: var(--copyright-color);
+    color: $copyright-color;
     font-size: 14px;
   }
 
   &__form {
-    color: var(--cyan-color);
+    color: $cyan-color;
     padding-block: 12px;
     text-underline-offset: 4px;
     font-weight: 600;
@@ -28,7 +28,7 @@
     &:hover { text-decoration: underline; }
   }
 
-  :focus-visible { outline-color: var(--cyan-color); }
+  :focus-visible { outline-color: $cyan-color; }
 
   @include below('tablet') {
     &__inner { min-height: 108px; }

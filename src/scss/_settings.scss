@@ -27,8 +27,8 @@
 body, h1, h2, h3, ul, dl, dd, p, figure { margin: 0; }
 
 body {
-  color: var(--text-color);
-  background-color: var(--white-color);
+  color: $text-color;
+  background-color: $white-color;
   font: 500 16px/1.4 $font;
   letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
@@ -65,7 +65,7 @@ button {
   button, select { cursor: pointer; }
 
 :focus-visible {
-  outline: 3px solid var(--blue-color);
+  outline: 3px solid $blue-color;
   outline-offset: 4px;
 }
 
@@ -75,7 +75,7 @@ button {
   top: 12px;
   left: 12px;
   padding: 12px 20px;
-  background-color: var(--white-color);
+  background-color: $white-color;
   transform: translateY(-160%);
 
   &:focus { transform: none; }

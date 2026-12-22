@@ -42,11 +42,11 @@
   &__row {
     @include row(12px, space-between);
 
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid $border-color;
     padding-block: 10px;
   }
 
-  &__label { color: var(--muted-color); }
+  &__label { color: $muted-color; }
 
   &__value {
     font-weight: 600;
@@ -64,7 +64,7 @@
     min-height: auto;
     font-size: 15px;
     padding: 8px 18px 16px;
-    background: var(--white-color);
+    background: $white-color;
     border-radius: 0 0 16px 16px;
 
     @include below('tablet') {

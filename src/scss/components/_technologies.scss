@@ -1,6 +1,6 @@
 .technologies {
   padding-block: var(--section-padding) 76px;
-  background-color: var(--ice-color);
+  background-color: $ice-color;
 
   &__grid { @include columns(2); }
 
@@ -24,7 +24,7 @@
   border-radius: 24px;
   min-height: clamp(360px, 29.445vw, 424px);
   padding: clamp(28px, 2.64vw, 38px);
-  background: var(--white-color);
+  background: $white-color;
 
   &__title {
     font-size: clamp(28px, 2.36vw, 34px);
@@ -34,20 +34,20 @@
 
   &__text {
     margin-top: 15px;
-    color: var(--muted-color);
+    color: $muted-color;
     font-size: 18px;
     line-height: 1.44;
   }
 
   &--sensor {
-    color: var(--white-color);
+    color: $white-color;
     background: radial-gradient(
       ellipse 91% 122% at 58% 104%,
-      var(--sensor-glow-color), var(--sensor-blue-color) 49%, var(--sensor-edge-color)
+      $sensor-glow-color, $sensor-blue-color 49%, $sensor-edge-color
     );
   }
 
-  &--sensor &__text { color: var(--sensor-text-color); }
+  &--sensor &__text { color: $sensor-text-color; }
 
   &__sensor {
     z-index: -1;
