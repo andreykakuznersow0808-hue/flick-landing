@@ -45,22 +45,12 @@
   }
 
   &__brand {
-    @include row($gap-medium);
-
     color: $cyan-color;
     text-transform: uppercase;
     font-weight: 700;
     font-size: 18px;
     line-height: 1.2;
     letter-spacing: 0.16em;
-
-    &::before {
-      content: '';
-      width: 42px;
-      height: 3px;
-      border-radius: 1px;
-      background: currentcolor;
-    }
   }
 
   &__title {
