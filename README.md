@@ -59,7 +59,7 @@ gulpfile.js                 Сборка и режим разработки
 .github/workflows/pages.yml Проверки и публикация на GitHub Pages
 ```
 
-Структура построена по примеру [gulp-maxgraph](https://github.com/maxdenaro/gulp-maxgraph). Gulp 5 и `gulp-file-include` собирают [один HTML-файл](src/index.html) из отдельных шаблонов. Например, [models.html](src/partials/models.html) передаёт данные трёх мышей в [model-card.html](src/partials/model-card.html). Изменения вносите в `src/`: при сборке `app/` создаётся заново.
+Структура построена по примеру [gulp-maxgraph](https://github.com/maxdenaro/gulp-maxgraph). Gulp 5 и `gulp-file-include` собирают [один HTML-файл](src/index.html) из отдельных шаблонов. Секции страницы лежат в папке [partials](src/partials), а карточки моделей написаны обычной HTML-разметкой в [models.html](src/partials/models.html). Изменения вносите в `src/`: при сборке `app/` создаётся заново.
 
 В браузере JavaScript управляет слайдером и меню. Форма использует атрибут `popover` и встроенную в браузер проверку полей. GitHub Actions проверяет, что объём подключённых браузерных скриптов не превышает 10% суммарного размера проекта.
 
