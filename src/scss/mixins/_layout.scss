@@ -1,13 +1,13 @@
-@use 'sass:map';
-@use '../vars' as *;
-
 @mixin below($screen) {
-  $width: map.get($breakpoints, $screen);
+  $width: 1100px;
+
+  @if $screen == 'mobile' { $width: 700px; }
 
   @media (width < $width) {
     @content;
   }
 }
+
 @mixin row($gap: 0, $justify: flex-start) {
   display: flex;
   align-items: center;

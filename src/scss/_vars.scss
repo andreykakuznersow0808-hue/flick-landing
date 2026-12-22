@@ -1,5 +1,3 @@
-@use 'sass:map';
-
 :root {
   // Основная палитра
   --white-color: #fff;
@@ -35,9 +33,13 @@
 
 $font: 'Inter', arial, sans-serif;
 $content-width: 1280px;
-$breakpoints: ('tablet': 1100px, 'mobile': 700px);
-$space: ('small': 8px, 'medium': 16px, 'large': 24px);
 
 @function gap($size) {
-  @return map.get($space, $size);
+  @if $size == 'small' { @return 8px; }
+
+  @if $size == 'medium' { @return 16px; }
+
+  @if $size == 'large' { @return 24px; }
+
+  @error 'Unknown gap: #{$size}';
 }
