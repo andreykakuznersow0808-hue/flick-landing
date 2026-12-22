@@ -1,4 +1,6 @@
 .dimensions {
+  --mouse-height: 275px;
+
   position: relative;
   display: grid;
   place-items: center;
@@ -6,10 +8,69 @@
   border-radius: 20px;
   background-color: $ice-color;
 
-  &__image {
+  &__diagram {
     display: block;
-    width: min(100%, 520px);
-    max-width: 100%;
-    height: auto;
+    position: relative;
+    margin: 20px 0 0 34px;
+    color: $muted-color;
+    font-size: 13px;
+    font-weight: 600;
   }
+
+  &__photo {
+    height: var(--mouse-height);
+    width: auto;
+  }
+
+  &__width,
+  &__length {
+    position: absolute;
+    white-space: nowrap;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background: $dimension-line-color;
+    }
+  }
+
+  &__width {
+    inset: auto 0 calc(100% + 14px);
+    border-bottom: 1px solid $dimension-line-color;
+    padding-bottom: 6px;
+    text-align: center;
+
+    &::before,
+    &::after {
+      width: 1px;
+      height: 10px;
+      bottom: -5px;
+    }
+
+    &::before { left: 0; }
+    &::after { right: 0; }
+  }
+
+  &__length {
+    inset: 0 calc(100% + 20px) 0 auto;
+    display: grid;
+    align-items: center;
+    border-right: 1px solid $dimension-line-color;
+    padding-right: 10px;
+
+    &::before,
+    &::after {
+      width: 10px;
+      height: 1px;
+      right: -5px;
+    }
+
+    &::before { top: 0; }
+    &::after { bottom: 0; }
+  }
+
+  @include below('tablet') { --mouse-height: 230px; }
+
+  @include below('mobile') { --mouse-height: 182px; }
 }
